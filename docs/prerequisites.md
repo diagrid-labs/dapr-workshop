@@ -7,7 +7,7 @@ Download and install the following locally:
 - [Docker](https://docs.docker.com/engine/install/)
 - [Visual Studio Code](https://code.visualstudio.com/download)
 - [Dev Containers - Optional but recommended](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-- Optional: [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard), a local dev tool that shows your running Dapr apps and workflows. Install it on macOS or Linux with `curl -sSL https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh | sh`, or on Windows (PowerShell) with `iwr -useb https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.ps1 | iex`.
+- Optional: [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard), a local dev tool that shows your running Dapr apps and workflows. Install it on macOS or Linux with `curl -sSL https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.sh | sh`, or on Windows (PowerShell) with `iwr -useb https://raw.githubusercontent.com/diagridio/dev-dashboard/main/scripts/install.ps1 | iex`. It isn't included in the devcontainer. To use it there, run the install command in the devcontainer terminal.
 
 If you use the [devcontainer](https://containers.dev/) configuration for the .NET or Python workshop challenges, you don't need anything else, since everything is already part of the devcontainer. Continue to the [Considerations](#considerations) section.
 
