@@ -207,6 +207,14 @@ INFO[0000] Component loaded: pizzastatestore (state.redis/v1)  app_id=pizza-stor
 ...
 ```
 
+> [!TIP]
+> Want to see your apps? Start the [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) with `diagrid-dev-dashboard`, then open `http://localhost:9090`. Your running apps are listed there. See [Prerequisites](../prerequisites.md) to install it.
+>
+> <picture>
+>   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/applications-dark.png">
+>   <img alt="Dapr Dev Dashboard: applications" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/applications-light.png">
+> </picture>
+
 ## Test the service
 
 ### Use VS Code REST Client
