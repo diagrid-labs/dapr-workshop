@@ -542,6 +542,14 @@ Navigate to the `pizza-workflow` terminal, where you should see the following lo
 == APP == 2024-12-05 23:49:06.947 durabletask-worker INFO: pizza-order-123: Orchestrator yielded with 0 task(s) and 1 event(s) outstanding.
 ```
 
+> [!TIP]
+> Want to follow the workflow you just started? Open the [Dapr Dev Dashboard](https://github.com/diagridio/dev-dashboard) at `http://localhost:9090` (start it with `diagrid-dev-dashboard`) and select the workflow you just started to see its steps and status. See [Prerequisites](../prerequisites.md) to install it.
+>
+> <picture>
+>   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-dark.png">
+>   <img alt="Dapr Dev Dashboard: workflow detail" src="https://raw.githubusercontent.com/diagridio/dev-dashboard/main/docs/images/workflow-detail-light.png">
+> </picture>
+
 Once the validation stage arrives, send a request under `Validate pizza (approve)` to move the workflow forward. You shopuld see the logs being updated:
 
 ```bash
