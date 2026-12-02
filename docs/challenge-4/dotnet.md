@@ -22,7 +22,7 @@ Navigate to the `/PizzaWorkflow` folder and run the command below in a terminal:
 dotnet add package Dapr.Workflow
 ```
 
-> The `Dapr.Workflow` package depends on the `Dapr.AspNetCore` and `Dapr.Client` packages. In this challenge you'll use Dapr types and methods from these three packages.
+> Since version 1.19, the `Dapr.Workflow` package no longer depends on the `Dapr.AspNetCore` and `Dapr.Client` packages. The start project already references those two, so `Dapr.Workflow` is the only package you need to add. In this challenge you'll use Dapr types and methods from these three packages.
 
 ## Modify the state store component to accept workflows
 
@@ -434,63 +434,56 @@ In this section, you will create endpoints to manage the workflow status. Open t
 1. Inside the `StartOrder` endpoint, replace the `TODO:` comment with the code below:
 
 ```csharp
-await _daprClient.StartWorkflowAsync(
-  workflowComponent: "dapr",
-  workflowName: nameof(PizzaOrderingWorkflow),
-  input: order,
-  instanceId: instanceId);
+await _workflowClient.ScheduleNewWorkflowAsync(
+  name: nameof(PizzaOrderingWorkflow),
+  instanceId: instanceId,
+  input: order);
 ```
 
-We are using the Dapr Client to call `StartWorkflowAsync` passing:
+The controller has a `DaprWorkflowClient` injected (the `_workflowClient` field). We are using it to call `ScheduleNewWorkflowAsync` passing:
 
-- A workflow component: `dapr`
 - The name of the workflow we are invoking: `PizzaOrderingWorkflow`
-- An input: the `order` object
 - An instance id: the workflow Id that we will use to manage its lifecycle.
+- An input: the `order` object
 
 2. Inside the `ValidatePizza` endpoint, replace the `TODO:` comment with the code below:
 
 ```csharp
-await _daprClient.RaiseWorkflowEventAsync(
+await _workflowClient.RaiseEventAsync(
   instanceId: instanceId,
-  workflowComponent: "dapr",
   eventName: "ValidationComplete",
-  eventData: validation);
+  eventPayload: validation);
 ```
 
-We are using the Dapr Client to call `RaiseWorkflowEventAsync` passing:
+We are using the workflow client to call `RaiseEventAsync` passing:
 
 - An instance id: the id that that was created when we started the workflow.
-- A workflow component: `dapr`
 - An event name `ValidationComplete` that will allow us to unblock the workflow.
-- The event data: a `ValidationRequest` object containing the boolean attribute `Approved` that wil determine if the workflow should continue or stop.
+- The event payload: a `ValidationRequest` object containing the boolean attribute `Approved` that wil determine if the workflow should continue or stop.
 
 3. Inside the `GetOrderStatus` endpoint, replace the `TODO:` comment with the code below:
 
 ```csharp
-var status = await _daprClient.GetWorkflowAsync(
-  instanceId: instanceId,
-  workflowComponent: "dapr");
+var status = await _workflowClient.GetWorkflowStateAsync(
+  instanceId: instanceId);
 ```
 
-`GetWorkflowAsync` returns the current status of the workflow.
+`GetWorkflowStateAsync` returns the current state of the workflow.
 
 4. Inside the `PauseOrder` endpoint, replace the `TODO:` comment with the code below:
 
 ```csharp
-await _daprClient.PauseWorkflowAsync(
-  instanceId: instanceId,
-  workflowComponent: "dapr");
+await _workflowClient.SuspendWorkflowAsync(
+  instanceId: instanceId);
 ```
 
-`PauseWorkflowAsync` pauses the workflow after the current Activity completes its actions.
+`SuspendWorkflowAsync` pauses the workflow after the current Activity completes its actions.
 
 5. Inside the `ResumeOrder` endpoint, replace the `TODO:` comment with the code below:
 
 ```csharp
-await _daprClient.ResumeWorkflowAsync(
-  instanceId: instanceId,
-  workflowComponent: "dapr");
+await _workflowClient.ResumeWorkflowAsync(
+  instanceId: instanceId);
 ```
 
 `ResumeWorkflowAsync` resumes the paused workflow.
@@ -498,9 +491,8 @@ await _daprClient.ResumeWorkflowAsync(
 6. Inside the `CancelOrder` endpoint, replace the `TODO:` comment with the code below:
 
 ```csharp
-await _daprClient.TerminateWorkflowAsync(
-  instanceId: instanceId,
-  workflowComponent: "dapr");
+await _workflowClient.TerminateWorkflowAsync(
+  instanceId: instanceId);
 ```
 
 `TerminateWorkflowAsync` terminates the workflow after the current Activity completes its actions.
@@ -605,7 +597,7 @@ Navigate to the `pizza-workflow` terminal, where you should see the following lo
 ```bash
 == APP == info: PizzaWorkflow.Controllers.WorkflowController[0]
 == APP ==       Starting workflow for order 123
-INFO[0014] pizza-order-123: starting new 'PizzaOrderingWorkflow' instance with ID = 'pizza-order-123'.  app_id=pizza-workflow instance=diagrid.local scope=wfengine.durabletask.backend type=log ver=1.14.4
+INFO[0014] pizza-order-123: starting new 'PizzaOrderingWorkflow' instance with ID = 'pizza-order-123'.  app_id=pizza-workflow instance=diagrid.local scope=wfengine.durabletask.backend type=log ver=1.19.2
 == APP == info: PizzaWorkflow.Controllers.WorkflowController[0]
 == APP ==       Workflow started successfully for order 123
 == APP == info: PizzaWorkflow.Activities.StorefrontActivity[0]
@@ -633,8 +625,8 @@ Once the validation stage arrives, send a request under `### Validate pizza (app
 == APP ==       Starting delivery process for order 123
 == APP == info: PizzaWorkflow.Activities.DeliveryActivity[0]
 == APP ==       Order 123 delivered with status delivered
-INFO[0208] pizza-order-123: 'PizzaOrderingWorkflow' completed with a COMPLETED status.  app_id=pizza-workflow instance=diagrid.local scope=wfengine.durabletask.backend type=log ver=1.14.4
-INFO[0208] Workflow Actor 'pizza-order-123': workflow completed with status 'ORCHESTRATION_STATUS_COMPLETED' workflowName 'PizzaOrderingWorkflow'  app_id=pizza-workflow instance=diagrid.local scope=dapr.wfengine.backend.actors type=log ver=1.14.4
+INFO[0208] pizza-order-123: 'PizzaOrderingWorkflow' completed with a COMPLETED status.  app_id=pizza-workflow instance=diagrid.local scope=wfengine.durabletask.backend type=log ver=1.19.2
+INFO[0208] Workflow Actor 'pizza-order-123': workflow completed with status 'ORCHESTRATION_STATUS_COMPLETED' workflowName 'PizzaOrderingWorkflow'  app_id=pizza-workflow instance=diagrid.local scope=dapr.wfengine.backend.actors type=log ver=1.19.2
 ```
 
 ## Dapr multi-app run

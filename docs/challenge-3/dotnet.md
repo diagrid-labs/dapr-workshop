@@ -333,7 +333,7 @@ dapr run --app-id pizza-delivery --app-protocol http --app-port 8004 --dapr-http
 Check the Dapr and application logs for all four services. You should now see the pubsub component loaded in the Dapr logs:
 
 ```bash
-INFO[0000] Component loaded: pizzapubsub (pubsub.redis/v1)  app_id=pizza-storefront instance=diagrid.local scope=dapr.runtime.processor type=log ver=1.14.4
+INFO[0000] Component loaded: pizzapubsub (pubsub.redis/v1)  app_id=pizza-storefront instance=diagrid.local scope=dapr.runtime.processor type=log ver=1.19.2
 ```
 
 ## Test the service

@@ -28,7 +28,7 @@ Today the workshop is offered in two languages, Python and .NET. For the languag
 <details>
 <summary>.NET</summary>
 
-- [dotnet 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download), version 10.0.400 or later (the `global.json` in the workshop code pins it)
 - [C# Extension for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp)
 
 </details>
@@ -37,11 +37,15 @@ Today the workshop is offered in two languages, Python and .NET. For the languag
 
 1. Follow [these steps](https://docs.dapr.io/getting-started/install-dapr-cli/) to install the Dapr CLI.
 
-2. [Initialize Dapr](https://docs.dapr.io/getting-started/install-dapr-cli/):
+2. [Initialize Dapr](https://docs.dapr.io/getting-started/install-dapr-cli/). The workshop uses Dapr CLI 1.19.1 with the 1.19.2 runtime. If you have an older Dapr installed, start clean:
 
 ```bash
-dapr init
+dapr uninstall --all
+dapr init --runtime-version 1.19.2
+dapr --version
 ```
+
+`dapr --version` should show CLI version 1.19.1 and runtime version 1.19.2.
 
 3. Verify if local Dapr containers are running:
 
@@ -149,7 +153,7 @@ In your terminal, run:
 
 ```bash
 git clone https://github.com/diagrid-labs/dapr-workshop-csharp.git
-cd dapr-worksop-csharp
+cd dapr-workshop-csharp
 ```
 
 Open the `dapr-workshop-csharp` folder in VSCode. If you want to use the .NET devcontainer, select _Open in Container_ when VSCode shows this message.
