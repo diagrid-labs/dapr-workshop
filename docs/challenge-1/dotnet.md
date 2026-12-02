@@ -203,7 +203,7 @@ Look for the log entry below to ensure that the state store component was loaded
 
 ```bash
 ...
-INFO[0000] Component loaded: pizzastatestore (state.redis/v1)  app_id=pizza-storefront instance=diagrid.local scope=dapr.runtime.processor type=log ver=1.14.4
+INFO[0000] Component loaded: pizzastatestore (state.redis/v1)  app_id=pizza-storefront instance=diagrid.local scope=dapr.runtime.processor type=log ver=1.19.2
 ...
 ```
 
